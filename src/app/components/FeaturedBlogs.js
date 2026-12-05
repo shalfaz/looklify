@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from "next/link";
 import Image from "next/image";
+import { optimizeCloudinaryUrl } from '@/lib/cloudinaryUrl';
 
 export default function FeaturedBlogs({ initialBlogs = null }) {
   const [featuredBlogs, setFeaturedBlogs] = useState(initialBlogs || []);
@@ -179,9 +180,10 @@ export default function FeaturedBlogs({ initialBlogs = null }) {
               >
                 {blog.featuredImage?.url ? (
                   <Image
-                    src={blog.featuredImage.url}
+                    src={optimizeCloudinaryUrl(blog.featuredImage.url, 700)}
                     alt={blog.featuredImage.alt || blog.title}
                     fill
+                    loading="lazy"
                     className="object-cover group-hover:scale-110 transition-transform duration-500 select-none"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     unoptimized={blog.featuredImage.url.includes('cloudinary')}

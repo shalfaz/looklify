@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/authOptions';
 import dbConnect from '@/lib/db';
 import Product from '@/models/Product';
 import mongoose from 'mongoose';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET /api/products/[id] - Get a single product by ID
 export async function GET(request, { params }) {
@@ -35,10 +36,17 @@ export async function GET(request, { params }) {
       );
     }
 
-    return NextResponse.json({
-      success: true,
-      data: product
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: product
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300'
+        }
+      }
+    );
 
   } catch (error) {
     console.error('Error fetching product:', error);
@@ -245,6 +253,8 @@ export async function PUT(request, { params }) {
       );
     }
 
+    revalidateStorefront();
+
     return NextResponse.json({
       success: true,
       data: updatedProduct,
@@ -301,6 +311,7 @@ export async function DELETE(request, { params }) {
 
     // Delete product
     await Product.findByIdAndDelete(id);
+    revalidateStorefront();
 
     return NextResponse.json({
       success: true,

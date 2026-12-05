@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from "next/link";
 import Image from "next/image";
+import { optimizeCloudinaryUrl } from '@/lib/cloudinaryUrl';
 
 export default function FeaturedCategories({ initialCategories = null }) {
   const [featuredCategories, setFeaturedCategories] = useState(initialCategories || []);
@@ -139,9 +140,10 @@ export default function FeaturedCategories({ initialCategories = null }) {
                   <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 group-hover:scale-110 transition-transform duration-300 relative">
                     {category.image?.url ? (
                       <Image
-                        src={category.image.url}
+                        src={optimizeCloudinaryUrl(category.image.url, 300)}
                         alt={category.image.alt || category.name}
                         fill
+                        loading="lazy"
                         className="object-cover rounded-full"
                         sizes="(max-width: 768px) 40px, 48px"
                       />

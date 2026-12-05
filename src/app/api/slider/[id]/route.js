@@ -3,6 +3,7 @@ import dbConnect from '@/lib/db';
 import SliderImage from '@/models/SliderImage';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET - Fetch single slider image
 export async function GET(request, { params }) {
@@ -90,6 +91,8 @@ export async function PUT(request, { params }) {
     await sliderImage.populate('createdBy', 'name email');
     await sliderImage.populate('updatedBy', 'name email');
 
+    revalidateStorefront();
+
     return NextResponse.json({
       success: true,
       data: sliderImage
@@ -143,6 +146,7 @@ export async function DELETE(request, { params }) {
     // TODO: Delete image from Cloudinary if publicId exists
     // For now, just delete from database
     await SliderImage.findByIdAndDelete(id);
+    revalidateStorefront();
 
     return NextResponse.json({
       success: true,

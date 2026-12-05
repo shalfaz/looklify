@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/authOptions';
 import dbConnect from '@/lib/db';
 import Blog from '@/models/Blog';
 import mongoose from 'mongoose';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET /api/blogs/[id]
 export async function GET(request, { params }) {
@@ -82,6 +83,8 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: 'Blog not found' }, { status: 404 });
     }
 
+    revalidateStorefront();
+
     return NextResponse.json({ 
       success: true, 
       data: updated, 
@@ -117,6 +120,8 @@ export async function DELETE(request, { params }) {
     if (!deleted) {
       return NextResponse.json({ error: 'Blog not found' }, { status: 404 });
     }
+
+    revalidateStorefront();
 
     return NextResponse.json({ 
       success: true, 

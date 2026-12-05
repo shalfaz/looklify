@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { optimizeCloudinaryUrl } from '@/lib/cloudinaryUrl';
 
 export default function ImageSlider({ initialImages = null }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -270,7 +271,7 @@ export default function ImageSlider({ initialImages = null }) {
           {/* Spacer Image to maintain aspect ratio based on the first image */}
           {sliderImages.length > 0 && (
             <img 
-              src={sliderImages[0].image.url} 
+              src={optimizeCloudinaryUrl(sliderImages[0].image.url, 1600)} 
               alt="" 
               className="w-full h-auto invisible pointer-events-none select-none block"
               aria-hidden="true"
@@ -328,7 +329,7 @@ export default function ImageSlider({ initialImages = null }) {
               onDragStart={(e) => e.preventDefault()}
             >
             <Image
-              src={slider.image.url}
+              src={optimizeCloudinaryUrl(slider.image.url, 1600)}
               alt={slider.image.alt || slider.title || 'Slider Image'}
               fill
               className="object-contain object-center select-none"

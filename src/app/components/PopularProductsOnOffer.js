@@ -7,6 +7,7 @@ import { useWishlist } from '../contexts/WishlistContext';
 import { useCart } from '../contexts/CartContext';
 import { useRouter } from 'next/navigation';
 import Swal from 'sweetalert2';
+import { optimizeCloudinaryUrl } from '@/lib/cloudinaryUrl';
 
 // Custom Image Component with better error handling
 function ProductImage({ src, alt, className, onError }) {
@@ -367,12 +368,13 @@ export default function PopularProductsOnOffer({ initialProducts = null }) {
                   onContextMenu={(e) => e.preventDefault()}
                   onDragStart={(e) => e.preventDefault()}
                 >
-                  <Link href={`/shop/${product._id}`}>
+                  <Link href={`/shop/${product._id}`} prefetch={true}>
                     <Image
-                      src={imageUrl}
+                      src={optimizeCloudinaryUrl(imageUrl, 700)}
                       alt={primaryImage?.alt || product.name}
                       width={400}
                       height={400}
+                      loading="lazy"
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 select-none"
                       draggable={false}
                       onContextMenu={(e) => e.preventDefault()}

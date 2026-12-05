@@ -649,6 +649,7 @@ export default function Header() {
             {/* Static Home Link */}
             <Link
               href="/"
+              prefetch={true}
               className="text-white hover:text-[#FCE7F3] font-medium transition-all duration-200 text-xs whitespace-nowrap px-2 py-1 rounded-md hover:bg-white/10"
             >
               Home
@@ -656,6 +657,7 @@ export default function Header() {
             {/* Static Shop Link */}
             <Link
               href="/shop"
+              prefetch={true}
               className="text-white hover:text-[#FCE7F3] font-medium transition-all duration-200 text-xs whitespace-nowrap px-2 py-1 rounded-md hover:bg-white/10"
             >
               Shop
@@ -665,6 +667,7 @@ export default function Header() {
               <Link
                 key={category._id || category.slug}
                 href={`/shop/${category.slug}`}
+                prefetch={true}
                 className="text-white hover:text-[#FCE7F3] font-medium transition-all duration-200 text-xs whitespace-nowrap px-2 py-1 rounded-md hover:bg-white/10"
               >
                 {category.name}

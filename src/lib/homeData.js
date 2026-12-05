@@ -125,7 +125,7 @@ export const getHomePageData = unstable_cache(
   fetchHomePageDataUncached,
   ['looklify-homepage-data'],
   {
-    revalidate: 60,
-    tags: ['homepage'],
+    revalidate: 300,
+    tags: ['looklify-storefront', 'homepage'],
   }
 );

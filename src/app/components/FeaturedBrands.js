@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from "next/link";
 import Image from "next/image";
+import { optimizeCloudinaryUrl } from '@/lib/cloudinaryUrl';
 
 export default function FeaturedBrands({ initialBrands = null }) {
   const [featuredBrands, setFeaturedBrands] = useState(initialBrands || []);
@@ -137,9 +138,10 @@ export default function FeaturedBrands({ initialBrands = null }) {
                     {brand.logo?.url ? (
                       <div className="relative w-full h-full">
                         <Image
-                          src={brand.logo.url}
+                          src={optimizeCloudinaryUrl(brand.logo.url, 300)}
                           alt={brand.logo.alt || brand.name}
                           fill
+                          loading="lazy"
                           className="object-contain"
                           sizes="(max-width: 640px) 112px, (max-width: 768px) 144px, 160px"
                           unoptimized={brand.logo.url.includes('cloudinary')}

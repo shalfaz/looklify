@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
 import dbConnect from '@/lib/db';
 import Category from '@/models/Category';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET /api/categories - list categories with search, parent filter, pagination, sort
 export async function GET(request) {
@@ -164,6 +165,8 @@ export async function POST(request) {
       .populate('brand', 'name slug logo')
       .populate('parent', 'name slug')
       .lean();
+
+    revalidateStorefront();
 
     return NextResponse.json({ success: true, data: created, message: 'Category created successfully' }, { status: 201 });
   } catch (error) {
