@@ -10,7 +10,7 @@ const FeaturedBlogs = dynamic(() => import("./components/FeaturedBlogs"));
 const FeaturedBrands = dynamic(() => import("./components/FeaturedBrands"));
 const FeaturesSection = dynamic(() => import("./components/FeaturesSection"));
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function Home() {
   const data = await getHomePageData();

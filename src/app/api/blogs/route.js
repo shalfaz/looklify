@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
 import dbConnect from '@/lib/db';
 import Blog from '@/models/Blog';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET /api/blogs - list blogs with search, filter, pagination, sort
 export async function GET(request) {
@@ -163,6 +164,8 @@ export async function POST(request) {
       .populate('createdBy', 'name')
       .populate('relatedPosts', 'title slug featuredImage')
       .lean();
+
+    revalidateStorefront();
 
     return NextResponse.json({ 
       success: true, 

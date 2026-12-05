@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/authOptions';
 import dbConnect from '@/lib/db';
 import Category from '@/models/Category';
 import mongoose from 'mongoose';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET /api/categories/[id]
 export async function GET(request, { params }) {
@@ -75,6 +76,8 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: 'Category not found' }, { status: 404 });
     }
 
+    revalidateStorefront();
+
     return NextResponse.json({ success: true, data: updated, message: 'Category updated successfully' });
   } catch (error) {
     console.error('Error updating category:', error);
@@ -111,6 +114,7 @@ export async function DELETE(request, { params }) {
     }
 
     await Category.findByIdAndDelete(id);
+    revalidateStorefront();
     return NextResponse.json({ success: true, message: 'Category deleted successfully' });
   } catch (error) {
     console.error('Error deleting category:', error);

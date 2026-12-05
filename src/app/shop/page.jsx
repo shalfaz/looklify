@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 import Swal from 'sweetalert2';
+import { optimizeCloudinaryUrl } from '@/lib/cloudinaryUrl';
 
 function ShopContent() {
   const searchParams = useSearchParams();
@@ -572,12 +573,13 @@ function ShopContent() {
                         onContextMenu={(e) => e.preventDefault()}
                         onDragStart={(e) => e.preventDefault()}
                       >
-                        <Link href={`/shop/${product._id}`}>
+                        <Link href={`/shop/${product._id}`} prefetch={true}>
                           <Image
-                            src={imageUrl}
+                            src={optimizeCloudinaryUrl(imageUrl, 700)}
                             alt={primaryImage?.alt || product.name}
                             width={400}
                             height={400}
+                            loading="lazy"
                             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 select-none"
                             draggable={false}
                             onContextMenu={(e) => e.preventDefault()}

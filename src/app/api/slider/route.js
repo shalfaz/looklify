@@ -3,6 +3,7 @@ import dbConnect from '@/lib/db';
 import SliderImage from '@/models/SliderImage';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET - Fetch all slider images
 export async function GET(request) {
@@ -128,6 +129,8 @@ export async function POST(request) {
     await sliderImage.save();
     await sliderImage.populate('createdBy', 'name email');
     await sliderImage.populate('updatedBy', 'name email');
+
+    revalidateStorefront();
 
     return NextResponse.json({
       success: true,

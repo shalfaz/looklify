@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
 import dbConnect from '@/lib/db';
 import Brand from '@/models/Brand';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET /api/brands - list brands with search, pagination, sort
 export async function GET(request) {
@@ -107,6 +108,8 @@ export async function POST(request) {
     await doc.save();
 
     const created = await Brand.findById(doc._id).lean();
+
+    revalidateStorefront();
 
     return NextResponse.json({ success: true, data: created, message: 'Brand created successfully' }, { status: 201 });
   } catch (error) {

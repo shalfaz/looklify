@@ -6,6 +6,7 @@ import Product from '@/models/Product';
 import Category from '@/models/Category';
 import Brand from '@/models/Brand';
 import mongoose from 'mongoose';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET /api/products - Get all products with filtering, sorting, and pagination (PUBLIC)
 export async function GET(request) {
@@ -386,6 +387,8 @@ export async function POST(request) {
       .populate('category', 'name slug')
       .populate('subcategory', 'name slug')
       .lean();
+
+    revalidateStorefront();
 
     return NextResponse.json({
       success: true,

@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/authOptions';
 import dbConnect from '@/lib/db';
 import Brand from '@/models/Brand';
 import mongoose from 'mongoose';
+import { revalidateStorefront } from '@/lib/revalidateStorefront';
 
 // GET /api/brands/[id]
 export async function GET(request, { params }) {
@@ -63,6 +64,8 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: 'Brand not found' }, { status: 404 });
     }
 
+    revalidateStorefront();
+
     return NextResponse.json({ success: true, data: updated, message: 'Brand updated successfully' });
   } catch (error) {
     console.error('Error updating brand:', error);
@@ -93,6 +96,7 @@ export async function DELETE(request, { params }) {
     }
 
     await Brand.findByIdAndDelete(id);
+    revalidateStorefront();
     return NextResponse.json({ success: true, message: 'Brand deleted successfully' });
   } catch (error) {
     console.error('Error deleting brand:', error);
